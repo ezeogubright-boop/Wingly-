@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Oswald', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Wingly Sky-to-Lime Horizon Canvas */
+.wingly-sky-gradient {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(28, 101, 173, 0.92) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 40% at 50% 98%, rgba(204, 241, 128, 0.95) 0%, rgba(173, 228, 139, 0.65) 45%, transparent 78%),
+    linear-gradient(
+      180deg,
+      #256eb4 0%,
+      #3a87c6 26%,
+      #59a4d5 52%,
+      #84c7d8 72%,
+      #aadcaf 86%,
+      #c7ec8b 95%,
+      #d6f29c 100%
+    );
+}
+
+/* Frosted Glass Texture with Specular Edge & Fine Grain */
+.glass-tile-dark {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(25, 28, 27, 0.86) 0%,
+    rgba(16, 19, 18, 0.78) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 48px -12px rgba(10, 26, 40, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  transition:
+    transform 420ms var(--ease-spring),
+    box-shadow 420ms var(--ease-spring),
+    border-color 280ms ease;
+}
+
+.glass-tile-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass-tile-dark:hover {
+  border-color: rgba(220, 251, 99, 0.38);
+  box-shadow:
+    0 30px 60px -14px rgba(10, 26, 40, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-tile-light {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(244, 250, 237, 0.68) 100%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(17, 23, 21, 0.08);
+  box-shadow:
+    0 18px 40px -14px rgba(18, 40, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 420ms var(--ease-spring),
+    box-shadow 420ms var(--ease-spring),
+    border-color 280ms ease;
+}
+
+.glass-tile-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass-tile-light:hover {
+  border-color: rgba(17, 23, 21, 0.16);
+  box-shadow:
+    0 24px 50px -16px rgba(18, 40, 32, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-btn-outline {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 8px 24px rgba(10, 30, 50, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 200ms var(--ease-spring),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.glass-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.72);
+  transform: translateY(-1px);
+}
+
+.glass-btn-lime {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e3fd76 0%, #d4f74f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 18px 36px -8px rgba(18, 38, 16, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  transition:
+    transform 220ms var(--ease-spring),
+    box-shadow 220ms var(--ease-spring),
+    filter 200ms ease;
+}
+
+.glass-btn-lime::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: transform 650ms var(--ease-spring);
+  pointer-events: none;
+}
+
+.glass-btn-lime:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 24px 44px -10px rgba(18, 38, 16, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.glass-btn-lime:hover::after {
+  transform: translateX(360%) skewX(-20deg);
+}
+
+.glass-btn-lime:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Smooth Atmospheric Keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes wingFlutter {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.025) rotate(-1.4deg);
+  }
+}
+
+@keyframes birdBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate3d(0, -3px, 0) rotate(-3deg);
+  }
+  70% {
+    transform: translate3d(1px, -1px, 0) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 5.2s ease-in-out infinite;
+}
+
+.animate-wing-flutter {
+  animation: wingFlutter 4.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-bird-bob {
+  animation: birdBob 3.6s ease-in-out infinite;
+}
+
+/* Scroll Reveal Classes */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 720ms var(--ease-spring),
+    transform 720ms var(--ease-spring);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-subtle,
+  .animate-wing-flutter,
+  .animate-bird-bob {
+    animation: none !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

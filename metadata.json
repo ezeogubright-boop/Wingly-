@@ -1,0 +1,6 @@
+{
+  "name": "Wingly — Your Finance Freedom",
+  "description": "Give your money wings for seamless payments. Open a virtual bank card in 10 minutes, split bills with friends, and unlock global spending power.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
